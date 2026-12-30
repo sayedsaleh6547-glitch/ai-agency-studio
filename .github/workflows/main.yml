@@ -1,1 +1,52 @@
+name: mizan-ci
 
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies (free stack)
+        run: |
+          python -m pip install -q --upgrade pip
+          pip install -q -r requirements.txt
+
+      - name: Import check
+        run: python -c "import app.main, app.agent; print('imports ok')"
+
+      - name: Boot server and hit endpoints
+        run: |
+          python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 &
+          for i in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:8000/api/health >/dev/null && break
+            sleep 1
+          done
+          for path in / /api/health /api/status /api/settings /api/leads /api/agent/monitor /api/agent/skills /api/agent/schedules /api/money/ideas /api/download/source.zip; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:8000$path")
+            echo "$path -> $code"
+            test "$code" = "200"
+          done
+
+      - name: Agent approval gate must block risky shell
+        run: |
+          run=$(curl -s -X POST http://127.0.0.1:8000/api/agent/run \
+            -H 'Content-Type: application/json' \
+            -d '{"goal":"شغّل: rm -rf /tmp/ci_nothing"}' | python -c "import sys,json;print(json.load(sys.stdin)['run'])")
+          sleep 3
+          status=$(curl -s "http://127.0.0.1:8000/api/agent/run/$run" | python -c "import sys,json;print(json.load(sys.stdin)['run']['status'])")
+          echo "run=$run status=$status"
+          test "$status" = "waiting_approval"
