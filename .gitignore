@@ -1,0 +1,12 @@
+data/outputs/
+data/media/
+data/uploads/
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/.key
+data/workspace/
+__pycache__/
+*.pyc
+.env
+.venv/

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0d13">
+<title>ميزان ستوديو — مساعدك للبيزنس</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/web/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<header class="hd">
+  <div class="logo">م</div>
+  <b>ميزان ستوديو</b>
+  <span class="pill" id="brainPill">…</span>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ HOME ============ -->
+  <section id="s-home">
+    <div class="hero">
+      <h1>أهلاً 👋 أنا ميزان</h1>
+      <p class="muted">شات ذكي + صيّاد عملاء + استوديو فيديو + وكيل بينفّذ. كله مجاني وشغّال من الموبايل.</p>
+      <div class="row" style="margin-top:12px">
+        <button onclick="go('leads')">صيد عملاء</button>
+        <button class="ghost" onclick="go('video')">اعمل فيديو</button>
+        <button class="ghost" onclick="go('chat')">اتكلم معايا</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>النسخة والكود</h3>
+      <div class="row">
+        <a href="/api/download/source.zip"><button class="small">تحميل الكود كامل</button></a>
+        <a href="/api/backup"><button class="small ghost">نسخة بياناتي</button></a>
+        <a href="https://github.com/sayedsaleh6547-glitch/ai-agency-studio" target="_blank"><button class="small ghost">GitHub</button></a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>حالة النظام</h3>
+      <div id="statusBox" class="muted">بيحمّل…</div>
+    </div>
+
+    <div class="grid2">
+      <div class="card tight" onclick="go('money')" style="cursor:pointer">
+        <h3>💸 أفكار الفلوس</h3><p class="muted">15 مصنع جاهز يطلع فلوس</p>
+      </div>
+      <div class="card tight" onclick="go('crm')" style="cursor:pointer">
+        <h3>👥 العملاء</h3><p class="muted">فواتير ومراحل</p>
+      </div>
+      <div class="card tight" onclick="go('agent')" style="cursor:pointer">
+        <h3>🤖 الوكيل</h3><p class="muted">أوامر ومهام ومهارات</p>
+      </div>
+      <div class="card tight" onclick="go('settings')" style="cursor:pointer">
+        <h3>⚙️ الإعدادات</h3><p class="muted">مفاتيح ونشر ونسخ</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>آخر المخرجات</h3>
+      <div id="latestOut" class="list"><span class="muted">مفيش لسه… اعمل أول فيديو.</span></div>
+    </div>
+  </section>
+
+  <!-- ============ CHAT ============ -->
+  <section id="s-chat" class="hide">
+    <div class="row">
+      <div class="grow"><h2>الشات</h2></div>
+      <label style="margin:0"><input type="checkbox" id="voiceReply" style="width:auto"> صوت الرد</label>
+    </div>
+    <div class="card chatbox" id="chatBox"></div>
+    <div class="composer">
+      <textarea id="chatInput" placeholder="اكتب أو دوس المايك…"></textarea>
+      <button class="mic" id="micBtn" title="كلام">🎙️</button>
+      <button id="sendBtn">إرسال</button>
+    </div>
+    <p class="muted" id="chatMeta"></p>
+  </section>
+
+  <!-- ============ LEADS ============ -->
+  <section id="s-leads" class="hide">
+    <h2>صيّاد العملاء</h2>
+    <p class="muted">بيانات حقيقية من خريطة OpenStreetMap + رسالة جاهزة بلهجة البلد. إنت اللي تبعتها بنفسك.</p>
+    <div class="card">
+      <div class="grid2">
+        <div><label>البلد</label><select id="ldCountry"></select></div>
+        <div><label>المدينة</label><select id="ldCity"></select></div>
+        <div><label>المجال</label><select id="ldSector"></select></div>
+        <div><label>العدد</label><input id="ldLimit" type="number" value="25" min="5" max="120"></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button id="ldSearch">ابحث</button>
+        <button class="ghost small" onclick="location.href='/api/leads.csv'">تحميل CSV</button>
+      </div>
+      <div class="prog hide" id="ldProg"><i></i></div>
+    </div>
+    <div id="ldOut" class="list"></div>
+  </section>
+
+  <!-- ============ VIDEO ============ -->
+  <section id="s-video" class="hide">
+    <h2>استوديو الفيديو</h2>
+    <p class="muted">جملة واحدة → مخرج AI → مشاهد → صوت عربي → مونتاج وموسيقى وترجمة. MP4 عمودي جاهز للنشر.</p>
+    <div class="card">
+      <label>الفكرة (جملة واحدة)</label>
+      <textarea id="vdIdea" placeholder="مثال: مطعم مشويات فاخر في الرياض، عرض عائلي يوم الجمعة"></textarea>
+      <div class="grid2">
+        <div><label>اللهجة والصوت</label><select id="vdDialect"></select></div>
+        <div><label>الستايل</label><select id="vdStyle">
+          <option value="cinematic">سينمائي</option><option value="luxury">فخم</option>
+          <option value="neon">نيون ليلي</option><option value="clean">نظيف (عيادة/تعليم)</option>
+          <option value="ugc">UGC موبايل</option></select></div>
+        <div><label>اسم البراند</label><input id="vdBrand" placeholder="مطعم البيت"></div>
+        <div><label>عدد المشاهد</label><input id="vdShots" type="number" value="5" min="3" max="10"></div>
+        <div><label>المقاس</label><select id="vdAspect">
+          <option value="9:16">9:16 ريلز/تيك توك</option><option value="1:1">1:1 مربع</option>
+          <option value="16:9">16:9 يوتيوب</option></select></div>
+        <div><label>صورك (الأفضل — اختياري)</label><input id="vdFiles" type="file" accept="image/*" multiple></div>
+        <div><label>مصدر الصور</label><select id="vdStock">
+          <option value="0">تصميم براند (آمن وسريع)</option>
+          <option value="1">صور فوتوغرافية (Pexels/Pixabay)</option></select></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button id="vdPlanBtn" class="ghost">شوف خطة المشاهد</button>
+        <button id="vdGo">أنتج الفيديو</button>
+      </div>
+      <div class="prog hide" id="vdProg"><i></i></div>
+      <p class="muted" id="vdMeta"></p>
+    </div>
+    <div id="vdPlan"></div>
+    <div id="vdOut"></div>
+  </section>
+
+  <!-- ============ AGENT ============ -->
+  <section id="s-agent" class="hide">
+    <h2>الوكيل العام</h2>
+    <p class="muted">عقل + إيدين: يفتح المواقع، يضغط، يكتب، ينفّذ أوامر، يعمل تقارير، ويتعلم مهارات. أي حاجة فيها فلوس أو حذف أو نشر بتستنى موافقتك.</p>
+
+    <div class="card">
+      <label>المهمة</label>
+      <textarea id="agGoal" placeholder="مثال: افتح ويكيبيديا الرياض، اقرأ أول فقرة، صور سكرين شوت، واكتب تقرير"></textarea>
+      <div class="chips" style="margin-top:8px">
+        <button class="chip" onclick="agPick('افتح صفحة الرياض على ويكيبيديا وصور سكرين شوت واكتب تقرير')">قراءة ويب + تقرير</button>
+        <button class="chip" onclick="agPick('صيد 10 عملاء مطاعم في جدة واكتب تقرير بالنتيجة')">صيد عملاء</button>
+        <button class="chip" onclick="agPick('ابحث عن أفضل طرق تسويق المطاعم في الخليج واكتب تقرير')">بحث + تقرير</button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button id="agGo">شغّل الوكيل</button>
+        <button class="ghost small" id="agPar">3 مهام متوازية</button>
+      </div>
+      <div id="agState" class="muted" style="margin-top:6px"></div>
+    </div>
+
+    <div class="card" id="agRunCard" style="display:none">
+      <div class="row" style="justify-content:space-between">
+        <h3 style="margin:0">سجل التشغيل</h3>
+        <span id="agPill" class="badge">…</span>
+      </div>
+      <div id="agSteps" class="list" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card">
+      <h3>موافقات معلّقة</h3><div id="agApprovals" class="list"></div>
+    </div>
+
+    <div class="card">
+      <h3>المراقبة</h3>
+      <div id="agMon" class="muted">…</div>
+    </div>
+
+    <div class="card">
+      <h3>الأدوات المتاحة</h3>
+      <div id="agTools" class="chips"></div>
+    </div>
+
+    <div class="card">
+      <h3>المهارات المحفوظة</h3><div id="agSkills" class="list"></div>
+    </div>
+
+    <div class="card">
+      <h3>الجدولة</h3><div id="agSched" class="list"></div>
+      <div class="grid2" style="margin-top:8px">
+        <input id="scName" placeholder="اسم المهمة">
+        <input id="scEvery" type="number" placeholder="كل كام دقيقة" value="60">
+      </div>
+      <input id="scTask" placeholder="المهمة" style="margin-top:8px">
+      <button class="small" id="scAdd" style="margin-top:8px">أضف</button>
+    </div>
+
+    <div class="card">
+      <h3>ملفات مساحة العمل</h3>
+      <div id="agWs" class="list muted">…</div>
+    </div>
+  </section>
+
+  <!-- ============ MONEY ============ -->
+  <section id="s-money" class="hide">
+    <h2>أفكار الفلوس — مصانع جاهزة</h2>
+    <p class="muted">دوس على أي مصنع، املأ الخانات، واطلع ملف جاهز تبيعه.</p>
+    <div id="mnList" class="list"></div>
+    <div class="card hide" id="mnForm"></div>
+  </section>
+
+  <!-- ============ CRM ============ -->
+  <section id="s-crm" class="hide">
+    <h2>العملاء والفواتير</h2>
+    <div class="card">
+      <label>عميل جديد</label>
+      <div class="grid2">
+        <input id="clName" placeholder="الاسم">
+        <input id="clPhone" placeholder="واتساب">
+        <input id="clCity" placeholder="المدينة">
+        <select id="clStage"><option>lead</option><option>sample</option><option>paid</option></select>
+      </div>
+      <button class="small" id="clAdd" style="margin-top:8px">أضف عميل</button>
+    </div>
+    <div class="card">
+      <label>فاتورة</label>
+      <div class="grid2">
+        <input id="inClient" placeholder="العميل">
+        <input id="inAmount" type="number" placeholder="المبلغ">
+        <input id="inCur" value="SAR" placeholder="العملة">
+        <input id="inDue" type="date">
+      </div>
+      <button class="small" id="inAdd" style="margin-top:8px">أضف فاتورة</button>
+    </div>
+    <div id="crmOut" class="list"></div>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section id="s-settings" class="hide">
+    <h2>الإعدادات</h2>
+    <div class="card">
+      <h3>مفاتيح الموديلات (مجانية)</h3>
+      <p class="muted">Groq من console.groq.com — Google AI Studio من aistudio.google.com — OpenRouter من openrouter.ai — كلها بدون بطاقة بنك.</p>
+      <label>Groq API Key</label><input id="kGroq" placeholder="gsk_…">
+      <label>Google AI Studio Key</label><input id="kGemini" placeholder="AIza…">
+      <label>OpenRouter Key</label><input id="kOpenrouter" placeholder="sk-or-…">
+      <label>Cloudflare Account ID</label><input id="kCfAcct">
+      <label>Cloudflare API Token</label><input id="kCfToken">
+      <label>Pexels Key (اختياري — صور احترافية مجانية)</label><input id="kPexels" placeholder="من pexels.com/api">
+      <label>Pixabay Key (اختياري)</label><input id="kPixabay" placeholder="من pixabay.com/api/docs">
+      <label>Hugging Face Token (اختياري)</label><input id="kHf">
+      <button id="kSave" style="margin-top:12px">حفظ المفاتيح</button>
+      <p class="muted" id="kState"></p>
+    </div>
+    
+    <div class="card">
+      <h3>التفضيلات</h3>
+      <div class="grid2">
+        <div><label>اللهجة الافتراضية</label><select id="pDialect"></select></div>
+        <div><label>اسم البراند</label><input id="pBrand"></div>
+      </div>
+      <button class="small" id="pSave" style="margin-top:8px">حفظ</button>
+    </div>
+    <div class="card">
+      <h3>فحص حقوق تجارية</h3>
+      <textarea id="rcText" placeholder="الصق نص الإعلان أو وصف الفيديو"></textarea>
+      <button class="small" id="rcGo" style="margin-top:8px">افحص</button>
+      <div id="rcOut"></div>
+    </div>
+    <div class="card">
+      <h3>الذاكرة والنسخ الاحتياطي</h3>
+      <div class="row"><button class="ghost small" onclick="location.href='/api/backup'">تحميل نسخة ZIP</button>
+      <button class="ghost small" onclick="loadMemory()">تحديث الذاكرة</button></div>
+      <div id="memList" class="list"></div>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <a href="#home" data-r="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>الرئيسية</a>
+  <a href="#chat" data-r="chat"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 1 1-3-6.2L21 4l-1 4"/><path d="M8 11h8M8 15h5"/></svg>الشات</a>
+  <a href="#leads" data-r="leads"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>العملاء</a>
+  <a href="#video" data-r="video"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="M16 10l6-3v10l-6-3"/></svg>الفيديو</a>
+  <a href="#agent" data-r="agent"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01"/></svg>الوكيل</a>
+</nav>
+
+<script src="/web/app.js"></script>
+</body>
+</html>

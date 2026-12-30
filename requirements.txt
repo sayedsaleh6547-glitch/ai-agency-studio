@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+httpx
+pillow
+edge-tts
+imageio-ffmpeg
+python-multipart
+arabic-reshaper
+python-bidi
